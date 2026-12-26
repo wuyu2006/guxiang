@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>故乡漫游 · 竹林家院</title>
-<link rel="preload" as="image" href="assets/tex/ground.avif" type="image/avif"><link rel="preload" as="image" href="assets/tex/yard.avif" type="image/avif"><link rel="preload" as="image" href="assets/tex/atlas.avif" type="image/avif"><link rel="preload" as="image" href="assets/tex/home.avif" type="image/avif"><link rel="preload" as="image" href="assets/tex/home-surf.avif" type="image/avif">
+<link rel="preload" as="image" href="assets/tex/ground.avif" type="image/avif" crossorigin="anonymous"><link rel="preload" as="image" href="assets/tex/yard.avif" type="image/avif" crossorigin="anonymous"><link rel="preload" as="image" href="assets/tex/atlas.avif" type="image/avif" crossorigin="anonymous"><link rel="preload" as="image" href="assets/tex/home.avif" type="image/avif" crossorigin="anonymous"><link rel="preload" as="image" href="assets/tex/home-surf.avif" type="image/avif" crossorigin="anonymous">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--paper:#fff8e9;--ink:#262c25;--red:#ac422d;--glass:#1b241fbb;--pad:clamp(18px,3.2vw,60px);color-scheme:dark}
@@ -108,6 +108,8 @@ footer{bottom:calc(max(26px,4.6vh) + env(safe-area-inset-bottom));align-items:fl
 @media(max-width:760px),(pointer:coarse){#perspective,#bringHome{top:calc(76px + env(safe-area-inset-top));left:auto;right:var(--pad);transform:none;padding:3px}#perspective button{min-height:32px;font-size:12px;padding:0 11px}#bringHome{padding:0 13px;font-size:13px;height:36px}#caption{letter-spacing:.02em;min-width:12em;font-size:13px}#gallery>.gline{gap:11px}}
 @media(max-width:355px){#perspective button{font-size:11px;padding:0 7px}}
 @media(max-height:510px){#perspective,#bringHome{top:calc(55px + env(safe-area-inset-top))}}
+#drone{width:auto;padding:0 17px;font-size:14px}
+@media(pointer:coarse),(max-width:760px){#drone{width:36px;padding:0}}
 </style>
 <body>
 <canvas id="view" tabindex="0" aria-label="可游览的三维村庄"></canvas><div id="shade"></div>
@@ -115,6 +117,7 @@ footer{bottom:calc(max(26px,4.6vh) + env(safe-area-inset-bottom));align-items:fl
 <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23"/><path d="M6 28l11-10 6 6m-6 6L30 18l13 11M21 27v9h18V26m-12 9v-6h5v6M8 33l9-1m-5 6q9 0 15 3t11-1"/><circle cx="22" cy="13" r="3" fill="currentColor" stroke="none"/></svg>
 <div><h1>故乡漫游</h1><small>竹林家院 · 三维漫游</small></div></div>
 <nav><button class="glass" id="photos" title="查看实拍照片" data-icon="photo"><span>实拍对照</span></button>
+<button class="glass" id="drone" title="进入 DJI Neo 2 无人机模拟飞行" aria-label="DJI Neo 2 无人机模拟飞行" onclick="location.href='neo/'"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5.3" cy="6.3" rx="4" ry="3.6"/><ellipse cx="18.7" cy="6.3" rx="4" ry="3.6"/><ellipse cx="5.3" cy="17.7" rx="4" ry="3.6"/><ellipse cx="18.7" cy="17.7" rx="4" ry="3.6"/><path d="m5 6 14 12m0-12L5 18"/><rect x="10" y="4" width="4" height="16" rx="2" fill="currentColor"/></svg><span>模拟飞行</span></button>
 <button class="glass" id="light" title="切换日暮" data-icon="moon"></button><button class="glass" id="how" title="游览帮助" data-icon="help"></button><button class="glass" id="full" title="切换全屏" data-icon="full"></button></nav>
 </header>
 <div class="glass" id="perspective" hidden aria-label="家门口视角"><button>蓝棚</button><button>廊下</button><button>院口</button><button>正屋</button></div>
