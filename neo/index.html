@@ -170,7 +170,20 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 #alert.holding{background:linear-gradient(to right,#067a60 var(--hold),#142428dd var(--hold));font-weight:600}
 #inspector{cursor:grab}
 #info{position:absolute;bottom:var(--bottom);left:var(--margin);right:var(--margin);display:flex;align-items:center;justify-content:space-between;color:#d4e2ef}
-#spin{width:auto;margin:0}
+#spin,#inspectBattery{width:auto;margin:0}
+#info{gap:.72em}
+#info .modelActions{display:flex;align-items:center;gap:.65em}
+#info #inspectBattery.chosen{background:#1b443e;color:#7af3c5}
+#overlay.inspect{background:radial-gradient(ellipse at center,#19273700 36%,#020c1766)}
+#inspector header,#info{z-index:1}
+@media(max-width:620px){
+ #info{flex-direction:column;font-size:.98em}
+ #info .wide{padding:.84em 1.15em}
+ #info .modelActions{gap:1em}
+}
+@media(max-height:430px) and (orientation:landscape){#info .wide{padding:.65em 1.05em}}
+#modelBattery{margin-left:auto;color:#7cf2be;font-size:1em;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:430px){#inspector header h2{font-size:1.05em}#inspector header{gap:.6em}#inspector header #modelBattery{font-size:.87em}}
 #shots img,#shots video{width:100%;border-radius:.65em;max-height:40vh;object-fit:contain}
 #shots a{text-decoration:none;margin:.5em 0 1.35em;justify-content:center}
 @media (max-height:550px) and (orientation:landscape){
@@ -290,6 +303,93 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 #presets button{flex:1 1 28%;font-size:.83em;padding:.55em .25em}
 #zoneInfo{color:#bcd0dc;font-size:.86em;text-align:right;line-height:1.35}
 .zoneOps{display:flex;gap:.5em;flex-wrap:wrap;justify-content:flex-end}
+#hud.disconnected .wifi{color:#ff715f}
+#lostView{position:absolute;inset:0;margin:auto;background:#151919;filter:saturate(.25) brightness(.5);pointer-events:none}
+#lossTip{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);text-align:center;display:flex;align-items:center;gap:.65em;padding:.72em 1.25em;border-radius:10px;background:#101215ce;font-size:1.14em;white-space:nowrap}
+#lossTip svg{color:#ff795e}
+body:has(#dialog:not([hidden])) #lossTip{visibility:hidden}
+#hud.disconnected #camOps,#hud.disconnected #lens,#hud.disconnected #tilter,#hud.disconnected #viewMode,#hud.disconnected #grid{display:none}
+body:has(#overlay.inspect) #lostView{display:none}
+#hud.disconnected #timer,#hud.disconnected .battery{opacity:.56}
+#hud.disconnected #status{color:#ffd4c9}
+#preflight[data-mode=land] #holdRing{stroke:#00cf91}
+#locator header{background:linear-gradient(180deg,#0c171fdb,#10192361 54%,transparent)}
+#locator #mapTitle{font-weight:650;text-shadow:var(--shadow)}
+#locator #mapHint{color:#f6fcff;text-shadow:var(--shadow)}
+#mapTools,#mapBase{background:#111c26f2;box-shadow:0 4px 24px #04101329;border:1px solid #ffffff30}
+#mapBase{width:min(94vw,41em);padding:1em;border-radius:1.03em;backdrop-filter:blur(15px)}
+#mapBase .primary{background:#38e3a2;color:#0b2822;font-weight:650;min-height:2.65em}
+#mapBase .row{gap:.6em}
+#presets{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em}
+#presets button{line-height:1.6;font-size:.91em;padding:.58em .35em;border:1px solid transparent;background:#ffffff12}
+#presets button.chosen{background:#23d49720;color:#64f5bd;border-color:#3ce1a39c}
+#mapScale{bottom:var(--bottom);left:max(2vw,16px);text-shadow:0 1px 3px #101923}
+#position{line-height:1.55;overflow-wrap:anywhere}
+#mapTools{right:max(2.5vw,env(safe-area-inset-right),14px);transform:translateY(-50%);top:44%}
+#mapTools button{min-width:35px;min-height:35px}
+#mapTools #plus{border-top:1px solid #ffffff20}
+#locator #mapTools button:focus-visible,#presets button:focus-visible{outline:2px solid #78f5d0}
+#locator #mapBase button:hover{filter:brightness(1.12)}
+@media(max-width:530px){
+ #presets{display:flex;flex-wrap:wrap}
+ #presets button{flex:1 1 28%;font-size:.96em}
+ #mapBase{padding:.82em}#mapTools{top:43%}
+ #mapBase .primary{padding:.76em 1em}
+ #mapScale{top:15vh;bottom:auto}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #mapBase{padding:.6em .76em;width:min(80vw,43em);bottom:max(7px,env(safe-area-inset-bottom))}
+ #mapBase .primary{min-height:2.35em;padding:.5em 1em}
+ #presets{margin-bottom:.5em}#presets button{padding:.4em .22em}
+ #mapTools{top:41%;right:1.8vw}#mapTools button{min-height:30px;min-width:30px}
+ #mapScale{bottom:5%;top:auto;left:1.8vw;font-size:10px;max-width:7vw}
+ #locator header{padding-bottom:1.6em}
+}
+@media(max-width:360px){#takeoffNote{white-space:normal;padding-inline:1em;top:72%}}
+#load{z-index:10}
+#modelAngles{display:flex;gap:.16em;padding:.26em;border-radius:2em;background:#121c29bd;box-shadow:inset 0 0 0 1px #ffffff14}
+#modelAngles button{border-radius:2em;padding:.76em 1.04em;font-size:.93em;color:#ecf3fa}
+#modelAngles button:hover{background:#ffffff1c}
+#modelAngles button[aria-pressed=true]{background:#e8f0f6;color:#132334;font-weight:600}
+#info>span{font-size:.91em;color:#e0e9f2;text-shadow:0 1px 3px #0009}
+#inspector header{background:linear-gradient(#10192399,transparent)}
+@media(max-width:1060px){#info>span{display:none}}
+@media(max-width:685px) and (orientation:portrait){
+  #info{flex-direction:column;gap:1em}
+  #modelAngles button{font-size:.96em;padding:.8em min(3.02vw,1.16em)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #info{flex-direction:row;gap:.45em}
+  #modelAngles button{padding:.65em 1.36vw}
+  #info .modelActions{gap:.5em}
+  #info .wide{padding:.66em .78em}
+}
+
+#load{position:fixed;z-index:1000;display:grid;place-items:center;place-content:normal;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1a3d41 0%,#122731 45%,#0a1721 100%);color:#f8fffe;opacity:1;transition:opacity .21s ease}
+#load.gx-gone{opacity:0}
+#load:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7acfc70b 1px,transparent 1px),linear-gradient(90deg,#7acfc70b 1px,transparent 1px);background-size:clamp(35px,6vmin,64px) clamp(35px,6vmin,64px);background-position:center;mask-image:radial-gradient(ellipse,#000 0%,transparent 80%)}
+#load .gx-hills{position:absolute;left:0;bottom:-1px;width:100vw;height:36vh;stroke-width:1;stroke:#5cbfa641;fill:#0a1b24a1}
+#load .gx-panel{position:relative;width:min(355px,76vw);font-size:clamp(13px,2vmin,17px);line-height:1.35;text-align:center}
+#load .gx-air{display:block;width:clamp(92px,22vmin,185px);height:auto;stroke-width:1.7;color:#a7ffe1;margin:0 auto 2vmin;animation:gx-hover 3s ease-in-out infinite}
+#load .gx-rotor{stroke:#4cedbc;stroke-width:2.2;stroke-dasharray:19 54.82;transform-box:fill-box;transform-origin:center;animation:gx-spin 1.45s linear infinite}
+#load .gx-rotor.rev{animation-direction:reverse}
+#load .gx-sub{display:block;font:600 .86em/1.2 'Segoe UI',system-ui,sans-serif;color:#6aefc9;letter-spacing:.17em;margin:0 0 .62em .17em}
+#load .gx-name{display:block;font-size:clamp(26px,5vmin,43px);font-weight:600;letter-spacing:.2em;margin-left:.2em}
+#load .gx-trough{overflow:hidden;height:4px;background:#90cfca30;border-radius:20px;margin:clamp(18px,5.5vmin,45px) 0 .96em}
+#load .gx-progress{position:relative;height:100%;background:#51efbf;border-radius:inherit;transition:transform .16s linear;transform:scaleX(0);transform-origin:left}
+#load .gx-progress:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,#faffffb8 50%,transparent 80%);animation:gx-sheen 1.7s ease-in-out infinite}
+#load .gx-details{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+#load p{margin:0;text-align:left;line-height:1.6;color:#d4eeec;font-size:.92em}
+#load output{font-weight:600;color:#8affd4;font-variant-numeric:tabular-nums}
+#load .gx-retry{margin-top:1em;background:#68ecc3;color:#09212a;font-weight:600;border-radius:.55em;padding:.65em 1.3em}
+#load.gx-bad .gx-rotor,#load.gx-bad .gx-air,#load.gx-bad .gx-progress:before{animation:none}
+#load.gx-bad .gx-progress{background:#ffc874}
+@keyframes gx-hover{50%{transform:translateY(-5%)}}
+@keyframes gx-spin{to{transform:rotate(360deg)}}
+@keyframes gx-sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-height:400px){#load .gx-air{width:21vh;margin-bottom:1vh}#load .gx-trough{margin:4vh 0 2vh}}
+@media(prefers-reduced-motion:reduce){#load,#load .gx-progress{transition:none}#load .gx-rotor,#load .gx-air,#load .gx-progress:before{animation:none}}
+
 </style>
 <link rel="modulepreload" href="./three.module.js"><link rel="preload" as="image" href="../assets/tex/ground.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home-surf.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/atlas.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/yard.avif" type="image/avif"></head>
 <body>
@@ -317,9 +417,122 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 <symbol viewBox="0 0 24 24" id="i-full"><path stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-gallery"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.7"/><path d="m3 18 6-5 3 3 4-5 6 6"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-turn"><path d="M3 15a8 8 0 1 1 10 5m-11-9 1 5 5-2" stroke-width="2.2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-noWifi"><path d="M2 7.5Q7 4 10 4.2M14 4.2Q18 4.4 22 7.5M5 11Q9 8 12 8.5M19 11l-.8-.6M8.5 14.5q3.5-2.8 7 0M12 19h.1M3 2l18 20" stroke-width="2.4"/></symbol>
 </defs></svg>
-<canvas id="view"></canvas>
-<div id="load"><span>DJI Neo 2</span><p>正在加载村庄…</p></div>
+<canvas id="view"></canvas><canvas id="lostView" hidden></canvas>
+<div id="load" role="status" aria-live="polite" aria-label="模拟器加载进度">
+  <svg class="gx-hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M-4 25L130 92 195 69 405 174 494 144 711 221 872 167 909 178 1061 93 1146 135 1279 49 1326 64 1444 12V310H-4Z"/>
+   <path d="M-4 119L100 140 178 111 395 213 518 187 696 246 797 224 855 242 981 176 1052 189 1227 110 1320 133 1444 91V310H-4Z"/>
+   <path d="M-4 145L239 249 354 224 472 255 567 247 724 276 835 257 887 262 1051 223 1090 234 1252 172 1331 202 1444 157V310H-4Z"/>
+  </svg>
+  <div class="gx-panel">
+   <svg class="gx-air" viewBox="0 0 160 131" aria-hidden="true">
+    <g stroke="#a7ffe1">
+    <g transform="translate(44 37)">
+     <circle r="26.8" fill="#173a40" stroke="#75dfc699"/>
+     <circle r="16" stroke="#7cdec777"/>
+     <circle r="23.5" class="gx-rotor"/>
+     <path d="M0 0 V-16 M0 0 l13.856 8 M0 0 l-13.856 8" stroke="#7cdec7aa"/><circle r="2.5" fill="#a4fce6"/>
+    </g>
+    <g transform="translate(116 37)">
+     <circle r="26.8" fill="#173a40" stroke="#75dfc699"/>
+     <circle r="16" stroke="#7cdec777"/>
+     <circle r="23.5" class="gx-rotor rev"/>
+     <path d="M0 0 V-16 M0 0 l13.856 8 M0 0 l-13.856 8" stroke="#7cdec7aa"/><circle r="2.5" fill="#a4fce6"/>
+    </g>
+    <g transform="translate(44 93)">
+     <circle r="26.8" fill="#173a40" stroke="#75dfc699"/>
+     <circle r="16" stroke="#7cdec777"/>
+     <circle r="23.5" class="gx-rotor rev"/>
+     <path d="M0 0 V-16 M0 0 l13.856 8 M0 0 l-13.856 8" stroke="#7cdec7aa"/><circle r="2.5" fill="#a4fce6"/>
+    </g>
+    <g transform="translate(116 93)">
+     <circle r="26.8" fill="#173a40" stroke="#75dfc699"/>
+     <circle r="16" stroke="#7cdec777"/>
+     <circle r="23.5" class="gx-rotor"/>
+     <path d="M0 0 V-16 M0 0 l13.856 8 M0 0 l-13.856 8" stroke="#7cdec7aa"/><circle r="2.5" fill="#a4fce6"/>
+    </g>
+     <path d="M70 29 Q70 20 80 20 T90 29V100Q90 110 80 110T70 100Z" fill="#17333b"/>
+     <rect x="74" y="17" width="12" height="10" rx="3" fill="#244e4e"/>
+     <path d="M76 22h8M76 43h8M76 83h8M76 88h8"/>
+     <circle cx="80" cy="65" r="3.5" fill="#5df6bf" stroke="none"/>
+    </g>
+   </svg>
+   <div class="gx-sub">DJI NEO 2</div>
+   <div class="gx-name">故乡漫游</div>
+   <div class="gx-trough" role="progressbar" aria-label="准备飞行" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="gx-progress"></div></div>
+   <div class="gx-details"><p>正在接收飞行资源</p><output aria-live="off">0%</output></div>
+   <button class="gx-retry" type="button" hidden>重新加载</button>
+  </div>
+ </div>
+<script>(function initBoot(){
+  const root=document.getElementById('load');
+  const note=root.querySelector('p'),number=root.querySelector('output');
+  const bar=root.querySelector('.gx-progress'),retry=root.querySelector('.gx-retry');
+  const parts=Object.create(null);
+  let settled=false,failed=false,slowTimer,fadeTimer,hideTimer;
+  retry.onclick=()=>location.reload();
+  function stage(value,description){
+    if(settled||failed)return;
+    clearTimeout(slowTimer);
+    retry.hidden=true;
+    value=Math.round(value);
+    number.textContent=value+'%';
+    if(description!==note.textContent)note.textContent=description;
+    bar.parentNode.setAttribute('aria-valuenow',String(value));
+    bar.style.transform='scaleX('+value/100+')';
+    if(value<100)slowTimer=setTimeout(()=>{
+      note.textContent='加载时间较长，可以继续等待或重试';
+      retry.hidden=false;
+    },30000);
+  }
+  function fail(message){
+    if(settled||failed)return;
+    clearTimeout(slowTimer);failed=true;
+    root.classList.add('gx-bad');
+    note.textContent=message||'场景未能加载，请刷新重试';
+    retry.hidden=false;
+  }
+  function problem(e){
+    const message=String(e.reason?.message||e.message||'');
+    fail(/webgl|context/i.test(message)?'无法启动三维画面，请检查浏览器的硬件加速设置':/贴图/.test(message)?'村庄贴图加载失败，请刷新或升级浏览器':'加载失败，请检查文件是否完整后重试');
+  }
+  function recover(message){
+    clearTimeout(fadeTimer);clearTimeout(hideTimer);
+    settled=failed=false;
+    root.hidden=false;root.classList.remove('gx-gone','gx-bad');
+    stage(0,message||'正在恢复三维画面…');
+  }
+  function finish(){
+    if(settled||failed)return;
+    stage(100,'飞行地图已就绪');
+    settled=true;
+    window.removeEventListener('error',problem);
+    window.removeEventListener('unhandledrejection',problem);
+    fadeTimer=setTimeout(()=>root.classList.add('gx-gone'),170);
+    hideTimer=setTimeout(()=>{root.hidden=true;root.classList.remove('gx-gone')},390);
+  }
+  function part(key,chunk,percent,description){
+    (parts[key]||(parts[key]=[])).push(chunk);
+    stage(percent,description);
+    document.currentScript?.remove();
+  }
+  function read(key){
+    const data=parts[key].join('');
+    delete parts[key];
+    return data;
+  }
+  async function paint(value,description){
+    stage(value,description);
+    // Give the browser a paint before expensive synchronous scene construction.
+    if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  }
+  window.addEventListener('error',problem);
+  window.addEventListener('unhandledrejection',problem);
+  window.gxBoot={stage,paint,fail,finish,recover,part,read};
+  stage(0,'正在接收飞行资源');
+})();</script>
 <main id="hud">
  <div id="crop"></div><div id="grid" hidden></div><div id="shade"></div>
  <canvas id="radar"></canvas>
@@ -336,7 +549,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  </div>
  <div id="leftOps">
  <button class="round" id="launch" title="起飞 · 空格" data-icon="fly"></button><span id="launchText">起飞</span>
- <button class="round" id="rth" title="自动返航 · R" hidden data-icon="home"></button><span id="rthText" hidden>返航</span>
+ <button class="round" id="rth" title="长按确认返航 · R" hidden data-icon="home"></button><span id="rthText" hidden>返航</span>
  </div>
  <div id="camOps">
  <button class="round" title="横竖拍切换" id="portrait" data-icon="portrait"></button>
@@ -359,6 +572,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <div id="storage"><button id="galleryBtn" title="本次拍摄" data-icon="gallery"></button><svg><use href="#i-sd"/></svg><span id="capacity">40:05</span></div>
  </div>
  </div>
+ <div id="lossTip" hidden><svg><use href="#i-noWifi"/></svg>图传信号已断开</div>
  <div id="notify" hidden></div><div id="alert" hidden></div>
 </main>
 <div id="flash"></div>
@@ -370,11 +584,13 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <div id="safety">
  <h3>避障行为</h3><div class="choices" id="avoidChoice"><button data-val="bypass">绕行</button><button data-val="brake">刹停</button><button data-val="off">关闭</button></div>
  <p id="obstacleNote"></p>
+ <div class="row">避障雷达<button id="radarToggle" role="switch" aria-label="避障雷达" aria-checked="true" class="toggle on"></button></div>
+ <div class="row">避障提示音<button id="beepToggle" role="switch" aria-label="避障提示音" aria-checked="true" class="toggle on"></button></div>
+ <div class="row">飞行语音<button id="sfxToggle" role="switch" aria-label="飞行语音" aria-checked="true" class="toggle on"></button></div>
  <h3>飞行限制</h3><div class="row">最大飞行高度<b>60 m</b></div><div class="row">最大飞行距离<b>不限</b></div>
  <div class="row">适飞区<span id="zoneInfo">未设置</span></div>
  <div class="row"><span>适飞区文件</span><span class="zoneOps"><button id="zoneImportBtn" class="tiny">导入 TXT</button><button id="zoneResetBtn" class="tiny">恢复默认</button></span></div>
  <input type="file" id="zoneFile" accept=".txt,text/plain" hidden>
- <div class="row">提示音<button id="sfxToggle" class="toggle on" title="提示音开关"></button></div>
  <div class="row">满电续航<span>17 分钟 · 带桨叶保护罩</span></div>
  <div class="row">剩余时间<span id="leftTime">17′00″</span><button id="replaceBattery" class="tiny">更换电池</button></div>
  <button class="wide" id="resetBtn">回到起飞点并复位</button>
@@ -383,7 +599,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <h3>飞行挡位</h3><div id="gearChoice" class="choices"><button data-val="C">C 平稳</button><button data-val="N">N 普通</button><button data-val="S">S 运动</button></div>
  <p id="gearNote"></p>
  <h3>摇杆模式</h3><div id="handChoice" class="choices"><button data-val="3">左杆平移</button><button data-val="2">左杆升降</button></div>
- <div class="row">显示摇杆<button id="pads" class="toggle on"></button></div>
+ <div class="row">飞行时显示摇杆<button id="pads" role="switch" aria-checked="true" aria-label="飞行时显示摇杆" class="toggle on"></button></div>
  <div class="row">速度单位<button id="units" class="tiny">km/h</button></div>
  <button class="wide" id="helpLink">查看操作说明</button>
  </div>
@@ -391,7 +607,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <div class="row">三分线<button id="framing" class="toggle"></button></div>
  <div class="row">云台俯仰<span id="angleVal">0°</span></div><input type="range" id="angle" min="-90" max="70" value="0">
  <button class="wide" id="centerGimbal">云台回中</button>
- <p>照片固定为 4∶3。录像时可选 16∶9 或 9∶16，开始录制后锁定比例。保存的画面不含黑边和操控界面。</p></div>
+ <p>照片保留完整 4∶3 画面。横拍从上下裁切至 16∶9，竖拍从两侧等量裁切至 9∶16。录制期间锁定比例。保存的画面不含黑边和操控界面。</p></div>
  </div></section>
  <section id="drawer" class="sheet" hidden><header><h2>DJI Neo 2</h2><button data-close data-icon="close"></button></header>
  <div class="sectionBody"><p>故乡漫游 · 竹林家院　·　模拟飞行 DEMO</p>
@@ -405,13 +621,14 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <div class="sectionBody">
  <p id="stickHelp"></p>
  <div id="keyRows"></div>
- <h3>试飞提示</h3><p>可在地图上选择空地或屋顶。点「起飞」，再长按圆形按钮 1.2 秒。键盘可先按一下空格，再按住空格。自动上升到 0.5 米后即可操控。</p>
- <p>点「降落」可直接自动下降。也可以下拉升降杆，等飞机在平面上方 0.5 米悬停后，继续下拉 1 秒启动降落。提前松杆会保持悬停。</p>
- <p>降落中仍可平移、转向和下拉加速。上推超过 30% 可取消降落。选择能容纳机身的平坦地面或屋顶，落地后桨叶再转 1 秒。</p>
- <p>右上角显示剩余飞行时间。电量耗尽后自动降落，停桨后可在「设置 → 安全」更换模拟电池。</p>
- <p>想比较避障效果，可在起飞后朝附近的房屋或树木持续推杆。关闭避障后撞击将中断本次飞行。</p>
- <p>地图上绿线围起的范围是适飞区：飞近边界时会逐渐减速，到边界附近自动停住，不会越界；自动返航不受此限制。可在「设置 → 安全」导入适飞区 TXT 或恢复默认；配套的《适飞区编辑器》可以重新绘制适飞区并导出 TXT。</p>
- <p>提示音：起飞、降落、返航、到达适飞区边缘、10% / 3% 低电量与 60 m 限高（3 秒冷却）各有语音提示，起飞后 2–5 秒还会播报一次返航点已刷新。避障提示按周围 8 个方向中最近障碍的等级鸣响：每条播完后间隔黄色 66.6 ms、橙色 33.3 ms，红色无缝连续长鸣。可在「设置 → 安全」关闭提示音。</p>
+ <h3>试飞提示</h3><p>可在地图上选择空地或屋顶。点「起飞」后长按圆形按钮 1.2 秒。确认框关闭 1 秒后飞机起飞，升至 0.5 米即可操控。地面待机时隐藏双摇杆。</p>
+ <p>点「降落」或「返航」后长按圆形按钮 1.2 秒确认。返航也可以先按一次 R 键，再长按 R 键。键盘操作起降时，先按一次空格，再按住空格。也可以下拉升降杆，等飞机在平面上方 0.5 米悬停后，继续下拉 1 秒启动降落。提前松杆会保持悬停。</p>
+ <p>降落中仍可平移、转向和下拉加速。上推超过 30% 可取消降落。进入最后 0.5 米时，云台用半秒回中，之后可继续调节。选择能容纳机身的平坦地面或屋顶，落地后桨叶再转 1 秒。</p>
+ <p>默认使用机载第一人称。起降不会切换视角。按 V 可自行切换跟飞视角。竖拍保留 4∶3 画面的全部高度，从中央裁切 9∶16。</p>
+ <p>右上角显示剩余飞行时间。电量耗尽后自动降落，停桨后可在「设置 → 安全」更换模拟电池。点击机身模型可查看随电量变化的四盏绿灯，灯态参考 <a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20260427/DJI_Neo_2_User_Manual_v1.2_zh_cn.pdf#page=69" target="_blank" rel="noopener">Neo 2 用户手册第 69 页</a>。</p>
+ <p>想比较避障效果，可在起飞后朝附近的房屋或树木持续推杆。关闭避障后，手动飞行和自动返航都不会主动刹停或绕行，仍可独立使用雷达和提示音。碰撞后会保留半秒画面，信号断开后可复位。</p>
+ <p>地图绿线内为适飞区。接近边界时飞机会减速并停住，自动返航不受此限制。可在「设置 → 安全」导入适飞区 TXT 或恢复默认。配套的《适飞区编辑器》可以重新绘制适飞区并导出 TXT。</p>
+ <p>在「设置 → 安全」中可分别开关避障雷达、避障提示音和飞行语音。起降、返航、接近适飞区边界、限高和低电量都有语音提醒。周围八个方向的障碍物越近，提示音越密集。</p>
  <p>本网页是独立的模拟体验。村庄场景取自故乡漫游（竹林家院），操控与感知有简化。速度上限和带保护罩的续航参考 <a href="https://www.dji.com/uk/neo-2/specs?set_region=GB" target="_blank" rel="noopener">DJI Neo 2 官方规格</a>。平稳挡水平限速设为 3 m/s。</p>
  </div></section>
  <section id="album" class="sheet" hidden><header><h2>本次拍摄</h2><button data-close data-icon="close"></button></header><div class="sectionBody"><p id="albumNote">还没有拍摄内容。点击快门拍照或录像。</p><div id="shots"></div></div></section>
@@ -421,8 +638,12 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  <div id="mapScale"></div><div id="mapBase"><div id="presets"></div><div class="row"><span id="position"></span><button id="confirmSite" class="primary">设为起飞点</button><button id="mapOnly" data-close class="primary">返回飞行</button></div></div>
  </section>
  <section id="inspector" hidden>
- <header><button data-close data-icon="back"></button><h2>DJI Neo 2</h2><span>机身模型</span></header>
- <div id="info"><span>拖动旋转 · 滚轮缩放</span><button id="spin" class="wide">启动桨叶</button></div>
+ <header><button data-close data-icon="back"></button><h2>DJI Neo 2</h2><span>机身模型</span><span id="modelBattery"></span></header>
+ <div id="info">
+   <div id="modelAngles" role="group" aria-label="模型视角">
+    <button data-pose="full">整机</button><button data-pose="front">机头</button><button data-pose="top">俯视</button><button data-pose="belly">机腹</button><button data-pose="rear">机尾</button>
+   </div>
+   <span>拖动旋转 · 双指或滚轮缩放</span><div class="modelActions"><button id="inspectBattery" class="wide" aria-pressed="false">查看电量灯</button><button id="spin" class="wide">启动桨叶</button></div></div>
  </section>
  <section id="preflight" hidden role="dialog" aria-modal="true" aria-labelledby="takeoffNote">
   <button id="holdFly" aria-label="长按起飞" aria-describedby="takeoffNote">
@@ -435,14 +656,9 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
   </button>
   <p id="takeoffNote">长按起飞，飞机将自动上升到 0.5 米高</p>
  </section>
- <section id="dialog" class="sheet" hidden><h2 id="dialogName"></h2><p id="dialogDesc"></p><div id="actions"></div></section>
+ <section id="dialog" role="dialog" aria-labelledby="dialogName" aria-describedby="dialogDesc" class="sheet" hidden><h2 id="dialogName"></h2><p id="dialogDesc"></p><div id="actions"></div></section>
 </div>
-<script>
-window.addEventListener('error',function(){
- const loader=document.getElementById('load');
- if(!loader.hidden)loader.querySelector('p').textContent='无法加载三维场景。请使用支持 WebGL 2 的 Chrome 或 Edge，开启硬件加速后重试。';
-});
-</script>
+<script>window.gxBoot.stage(72,"正在接收模拟器程序");</script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>
