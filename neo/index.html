@@ -52,8 +52,8 @@ body{background:#181818}
 #leftOps{left:calc(var(--margin) + 2.8vw);top:18.2%;flex-direction:column;font-weight:600;gap:.35em}
 .round{width:var(--round);height:var(--round);border-radius:50%;background:var(--fog);border:1px solid #fff6;backdrop-filter:blur(8px);box-shadow:0 2px 7px #0d162620}
 .round svg{width:57%;height:57%}
-#rth{margin-top:1em}
-#launchText,#rthText{font-size:.95em;letter-spacing:.08em}
+
+#launchText{font-size:.95em;letter-spacing:.08em}
 #camOps{right:calc(var(--margin) + 1.3vw);top:15.2%;gap:1.14em}
 #shoot{width:calc(var(--round)*1.27);height:calc(var(--round)*1.27);border-radius:100%;background:#0002;box-shadow:0 0 6px #18223238;border:3px solid white}
 #shoot i{background:#ff3941;width:87%;height:87%;border-radius:100%;transition:all .19s}
@@ -159,12 +159,12 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 #overlay.inspect{background:none}
 #overlay:has(#preflight:not([hidden])){background:#06090c4f}
 #preflight{position:relative;margin:auto;width:min(92vw,84vh,590px);aspect-ratio:718/506;background:rgba(34,36,37,.985);border-radius:min(2.2vw,2vh,15px);text-align:center;container-type:inline-size}
-#holdFly{position:absolute;width:34.54%;aspect-ratio:1;left:32.73%;top:12.45%;border-radius:50%;background:#7b7d7e;flex-direction:column;gap:0;transform:none;filter:none;-webkit-touch-callout:none;outline-offset:6px}
-#holdFly>*{pointer-events:none;position:absolute}
-#holdFly .track{inset:0;width:100%;height:100%;stroke:#191b1c;stroke-width:12}
-#holdRing{stroke:#00cf91;stroke-dasharray:100;stroke-dashoffset:100;visibility:hidden}
-#holdFly .flyGlyph{width:19.6%;height:19.6%;top:29.5%;filter:drop-shadow(0 0 1px black) drop-shadow(0 1px 1px #111)}
-#holdFly b{font-size:clamp(13px,3.65cqw,23px);top:63%}
+:is(#holdFly,#holdOther){position:absolute;width:34.54%;aspect-ratio:1;left:32.73%;top:12.45%;border-radius:50%;background:#7b7d7e;flex-direction:column;gap:0;transform:none;filter:none;-webkit-touch-callout:none;outline-offset:6px}
+:is(#holdFly,#holdOther)>*{pointer-events:none;position:absolute}
+:is(#holdFly,#holdOther) .track{inset:0;width:100%;height:100%;stroke:#191b1c;stroke-width:12}
+#holdRing,#otherRing{stroke:#00cf91;stroke-dasharray:100;stroke-dashoffset:100;visibility:hidden}
+:is(#holdFly,#holdOther) .flyGlyph{width:19.6%;height:19.6%;top:29.5%;filter:drop-shadow(0 0 1px black) drop-shadow(0 1px 1px #111)}
+:is(#holdFly,#holdOther) b{font-size:clamp(13px,3.65cqw,23px);top:63%}
 #takeoffNote{position:absolute;top:74.5%;width:100%;margin:0;color:white;font-size:clamp(12px,3.52cqw,22px);line-height:1.5;white-space:nowrap}
 #replaceBattery{width:auto;min-width:6em}
 #alert.holding{background:linear-gradient(to right,#067a60 var(--hold),#142428dd var(--hold));font-weight:600}
@@ -190,7 +190,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  :root{--pad:36vmin;--round:10vmin;--t:clamp(11px,3.1vmin,16px);--margin:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right),14px)}
  #bar{gap:.98em}#leftOps{top:17%;left:8vw}#camOps{top:15%;right:6%}
  .stick{top:67%}#stickL{left:24%}#stickR{left:76%}
- #lens{top:33.5%;right:7vw}#rth{margin-top:.3em}
+ #lens{top:33.5%;right:7vw}
  #miniBtn{width:21vmin}#mapCaption{padding:.45em .14em .26em;font-size:.72em}
  #bottom{gap:.86em}#utils{gap:.12em}#storage{margin-top:.08em}
  #meters strong{font-size:1.32em}#meters span{font-size:1.03em}
@@ -254,7 +254,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 @media(max-height:345px){
  #bar{gap:.52em}#bar button{min-height:1.95em}
  #leftOps{top:15%}#mapTools button{height:2em}
- #rthText{display:none}#launchText{font-size:.8em}
+ #launchText{font-size:.8em}
  #meters strong{font-size:1.15em}#mapCaption svg{display:none}
  #utils button{height:1.9em;width:2.1em}
  #storage{font-size:.94em}
@@ -364,6 +364,90 @@ body:has(#overlay.inspect) #lostView{display:none}
   #info .modelActions{gap:.5em}
   #info .wide{padding:.66em .78em}
 }
+#diags,#aimDot{position:absolute;inset:0;margin:auto;pointer-events:none}
+#diags{background:linear-gradient(to top right,transparent calc(50% - .8px),#ffffffbd 50%,transparent calc(50% + .8px)),linear-gradient(to bottom right,transparent calc(50% - .8px),#ffffffbd 50%,transparent calc(50% + .8px))}
+#aimDot{width:.54em;height:.54em;border:1.6px solid #fff;border-radius:50%;filter:drop-shadow(0 1px 1px #000)}
+#grid{background:linear-gradient(90deg,transparent calc(100% - 1px),#ffffff8f 0) 0 0/33.33333% 100%,linear-gradient(0deg,transparent calc(100% - 1px),#ffffff8f 0) 0 0/100% 33.33333%;clip-path:inset(1px)}
+#crop.masked{background:linear-gradient(90deg,#0008 calc(28.90625% - 1px),#ffffff68 calc(28.90625% - 1px) 28.90625%,transparent 28.90625% 71.09375%,#ffffff68 71.09375% calc(71.09375% + 1px),#0008 calc(71.09375% + 1px))}
+#hud.disconnected :is(#diags,#crop,#aimDot){display:none}
+#tilter{background:#22262c38;box-shadow:inset 0 0 0 1px #ffffff32;border-radius:.65em}
+#tilter.active{background:#23262c88}
+#scale{height:80%;width:.55em;right:166%}
+#degrees{right:1.1em;white-space:nowrap}
+#degrees:after{content:"";position:absolute;left:calc(100% + .59em);top:50%;height:.47em;width:.47em;border-radius:100%;background:white;transform:translateY(-50%)}
+#scale:before{content:"";width:1em;height:2px;background:#fffc;position:absolute;top:43.75%;right:-.18em}
+#handle{transition:top .14s ease-out}
+#tilter.held #handle{transition:none}
+#preflight.pair{width:min(89vw,104vh,604px);aspect-ratio:580/373;background:#212325f7;border-radius:.66em}
+#preflight.pair button{width:29.6%;top:12.2%;background:#57595a}
+#preflight.pair button[data-action=land]{left:11.1%}
+#preflight.pair button[data-action=home]{left:59.3%}
+#preflight.pair .flyGlyph{top:38%;width:23%;height:23%}
+#preflight.pair b{top:108%;font-size:clamp(14px,4cqw,24px)}
+#preflight.pair #takeoffNote{top:83%}
+#launch.returning{background:#ef3036;border:0;width:calc(.85*var(--round));height:calc(.85*var(--round))}
+#launch.returning+#launchText{position:relative;padding:.6em .85em;background:#151719dc;border-radius:.4em;margin-top:.42em;letter-spacing:0}
+#launch.returning+#launchText:before{content:"";position:absolute;top:-.39em;left:calc(50% - .4em);border-inline:.4em solid transparent;border-bottom:.42em solid #151719dc}
+#bar .wifi.weak{color:#ffb53b}
+#bar .wifi.poor,#alt.ceiling{color:#ff4947}
+#state.weak{background:#ee9108;border-radius:.32em;padding:0 .65em;min-height:2em}
+#state.weak b{display:none}
+#navGuide{position:absolute;left:0;top:0;pointer-events:none;width:1.55em;height:1.55em;color:#ffda35;transform-origin:center;filter:drop-shadow(0 1px 2px #191708)}
+#bar .senseAxes{height:1.5em;width:.69em;margin-left:-.43em}
+.stick.active .arc{background:conic-gradient(from -29deg,transparent,#ff4958 28deg,transparent 58deg)}
+.stick.active .arc:after{content:"";background:#ff4958;width:.75em;height:.35em;position:absolute;left:50%;top:0;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+#alert:not(.holding){background:#191b1cee;border-radius:.26em;border-left:.32em solid #f29720;text-align:left}
+#hud .direction span{opacity:.86}
+#hud .stick{background:#14151731;border-color:#ffffff35}
+#hud .round:not(.returning){background-color:#0e101267;border-color:#ffffff42}
+#hud #shoot:not(.photo):not(.running){border:0;background:transparent}
+#shoot:not(.photo):not(.running) i{width:100%;height:100%;background:#f53032}
+@media(max-width:780px){#bar .senseAxes{display:none}#bar.returning #gear,#bar.returning #avoidLabel,#bar.returning #mode,#bar.returning #device{display:none}}
+@media(max-width:430px){#bar.returning #state{font-size:.92em}#launch.returning+#launchText{font-size:.8em}#tilter{width:2em}}
+@media(orientation:landscape) and (min-width:640px){
+ #alert.ceiling{top:12%;left:max(var(--margin),env(safe-area-inset-left));min-width:min(40vw,340px);padding:.95em 1.1em;transform:none;pointer-events:none}
+}
+@media(orientation:landscape){
+ #lens{right:max(10.8em,10.5vw)}
+ #bar.returning~#notify{top:12.3%}
+ #bar.returning~#alert:not([hidden]){top:21%}
+}
+#bar.returning #status,#state.weak #status{max-width:none;white-space:nowrap}
+@media(max-width:440px){#state.weak{padding:0 .2em;font-size:.88em}}
+#downlink{position:absolute;inset:0;margin:auto;pointer-events:none;background:#262626}
+#downlink.frozen{filter:grayscale(1) brightness(.91)}
+#hud.noLink{opacity:.46}
+#hud.noLink :is(#navGuide,#radar,.stick,#miniBtn,#tilter,#utils,#notify,#alert,#recLabel){display:none!important}
+#hud.noLink #state b,#hud.noLink .battery{color:#ddd;background:#747474}
+#hud.noLink #status,#hud.noLink .wifi{color:#ff6357}
+#hud.noLink #status{max-width:none}
+#linkHint{position:absolute;top:max(calc(var(--top) + 3.25em),9.5%);left:var(--margin);font-size:.96em;padding:.68em 1.07em;background:#131619e8;border-left:.3em solid #ef930c;border-radius:.27em;white-space:nowrap}
+#hud:has(#alert:not([hidden])) #linkHint{display:none}
+#linkScreen{position:absolute;inset:0;z-index:15;display:grid;place-items:center;text-align:center;transition:background .28s;background:transparent;color:#fff;font-size:clamp(14px,2.5vmin,24px)}
+#linkScreen.show{background:rgba(49,49,49,.94)}
+#linkScreen>div{display:flex;flex-direction:column;align-items:center;width:min(85vw,39vw + 80px,530px);visibility:hidden;opacity:0;transition:opacity .18s}
+#linkScreen.show>div{visibility:visible;opacity:1}
+#linkScreen svg{width:8.9em;height:2.4em;margin-bottom:1.4em;stroke-width:2.4}
+#linkScreen.lost svg{color:#ff9989}
+#linkTitle{font-size:1.25em;font-weight:500;letter-spacing:.025em;margin:0}
+#linkNote{margin:.6em 0 0;color:#e5e5e5;line-height:1.55}
+#linkDetail{color:#c2c2c2;margin:.58em 0 2.2em;font-size:.87em}
+#linkScreen button{width:100%;height:2.75em;font-weight:500;border-radius:.7em;border:1px solid #ffffff42}
+#linkRetry{background:#fff;color:#222}
+#linkExit{color:#ddd;margin-top:.95em}
+#linkExit:active{background:#ffffff14}
+@media(orientation:portrait){
+ #linkScreen>div{width:min(82vw,460px)}
+ #linkHint{top:calc(var(--top) + 3.2em);font-size:.87em;max-width:94vw}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #linkHint{left:50%;transform:translateX(-50%);top:16%;font-size:.87em}
+ #linkScreen svg{margin-bottom:.92em;height:2.2em}
+ #linkDetail{margin-bottom:1.4em}
+ #linkScreen button{height:2.8em}
+}
+@media(max-height:310px){#linkScreen svg{display:none}#linkDetail{margin-bottom:.9em}}
+@media(max-width:520px){#hud.noLink #mode,#bar:has(.weak) #mode{display:none}}
 
 #load{position:fixed;z-index:1000;display:grid;place-items:center;place-content:normal;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1a3d41 0%,#122731 45%,#0a1721 100%);color:#f8fffe;opacity:1;transition:opacity .21s ease}
 #load.gx-gone{opacity:0}
@@ -391,7 +475,7 @@ body:has(#overlay.inspect) #lostView{display:none}
 @media(prefers-reduced-motion:reduce){#load,#load .gx-progress{transition:none}#load .gx-rotor,#load .gx-air,#load .gx-progress:before{animation:none}}
 
 </style>
-<link rel="modulepreload" href="./three.module.js"><link rel="preload" as="image" href="../assets/tex/ground.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home-surf.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/atlas.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/yard.avif" type="image/avif"></head>
+<link rel="modulepreload" href="./three.module.js"><link rel="modulepreload" href="./app.js"><link rel="preload" as="image" href="../assets/tex/ground.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/home-surf.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/atlas.avif" type="image/avif"><link rel="preload" as="image" href="../assets/tex/yard.avif" type="image/avif"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol viewBox="0 0 24 24" id="i-back"><path d="M15.8 3 6.8 12l9 9"/></symbol>
@@ -403,7 +487,9 @@ body:has(#overlay.inspect) #lostView{display:none}
 <symbol viewBox="0 0 32 32" id="i-fly"><path d="M11 19C.8 21 1 29 16 29s15.2-8 5-10" stroke-width="1.5"/><path fill="currentColor" stroke="none" d="m16 2-8 10h4V23h8V12h4z"/></symbol>
 <symbol viewBox="0 0 32 32" id="i-land"><path d="M9 19C.8 21 1 29 16 29s15.2-8 7-10" stroke-width="1.5"/><path fill="currentColor" stroke="none" d="m16 24-8-10h4V3h8v11h4z"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-pause"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
-<symbol viewBox="0 0 24 24" id="i-home"><path d="M8 16V8m8 8V8m-8 4h8M3.3 8.2A9.6 9.6 0 1 1 2.6 15M2 3v6h6"/></symbol>
+<symbol viewBox="0 0 32 32" id="i-home"><path d="M8 19C2 21 2 28 16 28s14-7 8-9" stroke-width="1.7"/><path fill="currentColor" stroke="none" d="M24 2Q11 3 11 12H6l9 10 9-10h-5Q19 6 24 2"/><path d="M12 26v-5m7 5v-5m-7 3h7" stroke-width="1.25"/></symbol>
+<symbol viewBox="0 0 28 28" id="i-switch-video"><path d="M13 25A11.3 11.3 0 1 1 25 14m-3-2 3 3 2.3-4"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6.4 10H16v8H6.4zm10.5 2.2 4-2.2v8l-4-2.2zM18 21h1.7l1-1h3l1 1h1.5v6H18zm2 2.9a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-rise"><path stroke-width="2.1" d="M4 21h16"/><path stroke="none" fill="currentColor" d="m12 2-9 9h6v6h6v-6h6z"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-frame"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-drone"><ellipse cx="5.3" cy="6.3" rx="4" ry="3.6"/><ellipse cx="18.7" cy="6.3" rx="4" ry="3.6"/><ellipse cx="5.3" cy="17.7" rx="4" ry="3.6"/><ellipse cx="18.7" cy="17.7" rx="4" ry="3.6"/><path d="m5 6 14 12m0-12L5 18"/><rect x="10" y="4" width="4" height="16" rx="2" fill="currentColor"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-portrait"><rect x="2.5" y="11" width="15" height="10" rx="1"/><path d="M11 7.9V3h10v12h-1m-17-7 3-3"/></symbol>
@@ -419,7 +505,7 @@ body:has(#overlay.inspect) #lostView{display:none}
 <symbol viewBox="0 0 24 24" id="i-turn"><path d="M3 15a8 8 0 1 1 10 5m-11-9 1 5 5-2" stroke-width="2.2"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-noWifi"><path d="M2 7.5Q7 4 10 4.2M14 4.2Q18 4.4 22 7.5M5 11Q9 8 12 8.5M19 11l-.8-.6M8.5 14.5q3.5-2.8 7 0M12 19h.1M3 2l18 20" stroke-width="2.4"/></symbol>
 </defs></svg>
-<canvas id="view"></canvas><canvas id="lostView" hidden></canvas>
+<canvas id="view"></canvas><canvas id="downlink" hidden></canvas><canvas id="lostView" hidden></canvas>
 <div id="load" role="status" aria-live="polite" aria-label="模拟器加载进度">
   <svg class="gx-hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
    <path d="M-4 25L130 92 195 69 405 174 494 144 711 221 872 167 909 178 1061 93 1146 135 1279 49 1326 64 1444 12V310H-4Z"/>
@@ -534,22 +620,21 @@ body:has(#overlay.inspect) #lostView{display:none}
   stage(0,'正在接收飞行资源');
 })();</script>
 <main id="hud">
- <div id="crop"></div><div id="grid" hidden></div><div id="shade"></div>
- <canvas id="radar"></canvas>
+ <div id="crop"></div><div id="grid" hidden></div><div id="diags" hidden></div><div id="aimDot" hidden></div><div id="shade"></div>
+ <svg id="navGuide" style="display:none" viewBox="0 0 24 24" aria-label="返航点在画面外"><path fill="currentColor" stroke="#544408" stroke-width=".7" d="M22 12 3 2l5 10-5 10z"/></svg><canvas id="radar"></canvas>
  <div id="bar">
  <button id="back" data-icon="back" title="飞行菜单"></button><i class="divider"></i>
  <button id="device" title="查看飞行器模型">DJI Neo 2</button>
  <button id="state" title="飞行信息"><b></b><span id="status">可起飞</span></button>
  <button id="mode" class="compact" title="切换飞行挡位"><span id="gear">N 普通挡</span><svg><use href="#i-down"/></svg></button>
  <div class="spacer"></div>
- <div class="battery"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" pathLength="100"/><circle id="powerCircle" cx="20" cy="20" r="17" pathLength="100"/></svg><span id="power">100</span></div>
+ <div class="battery"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" pathLength="100"/><circle id="powerCircle" cx="20" cy="20" r="17" pathLength="100"/><circle id="powerReserve" cx="20" cy="20" r="17" pathLength="100" stroke="#ff4236" stroke-dasharray="7 100"/></svg><span id="power">100</span></div>
  <strong id="timer" title="预计剩余飞行时间">17′00″</strong><svg class="wifi"><use href="#i-wifi"/></svg>
- <button id="sense" class="compact" title="避障行为"><svg><use href="#i-sense"/></svg><span id="avoidLabel">刹停</span><svg class="chev"><use href="#i-down"/></svg></button>
+ <button id="sense" class="compact" title="避障行为"><svg><use href="#i-sense"/></svg><svg class="senseAxes" viewBox="0 0 12 24"><path stroke="none" fill="currentColor" d="M6 0 0 7h4v4h4V7h4zM6 24l-6-7h4v-4h4v4h4z"/></svg><span id="avoidLabel">刹停</span><svg class="chev"><use href="#i-down"/></svg></button>
  <button id="more" title="设置" data-icon="more"></button>
  </div>
  <div id="leftOps">
  <button class="round" id="launch" title="起飞 · 空格" data-icon="fly"></button><span id="launchText">起飞</span>
- <button class="round" id="rth" title="长按确认返航 · R" hidden data-icon="home"></button><span id="rthText" hidden>返航</span>
  </div>
  <div id="camOps">
  <button class="round" title="横竖拍切换" id="portrait" data-icon="portrait"></button>
@@ -559,7 +644,7 @@ body:has(#overlay.inspect) #lostView{display:none}
  </div>
  <div id="lens"><button id="zoom" class="round" title="切换焦距">1×</button></div>
  <div id="stickL" class="stick"></div><div id="stickR" class="stick"></div>
- <div id="tilter" title="拖动调节云台俯仰，双击回中"><div id="scale"><span id="degrees">0°</span></div><div id="handle"><svg><use href="#i-down"/></svg><i></i><svg><use href="#i-down"/></svg></div></div>
+ <div id="tilter" title="偏离中点越远，云台转动越快。松手停止，双击回中"><div id="scale"><span id="degrees">0°</span></div><div id="handle"><svg><use href="#i-down"/></svg><i></i><svg><use href="#i-down"/></svg></div></div>
  <div id="bottom">
  <button id="miniBtn" title="地图 · M"><canvas id="mini"></canvas><span id="mapCaption"><svg><use href="#i-map"/></svg><b id="mapTag">选择起飞点</b></span></button>
  <div id="meters">
@@ -573,8 +658,17 @@ body:has(#overlay.inspect) #lostView{display:none}
  </div>
  </div>
  <div id="lossTip" hidden><svg><use href="#i-noWifi"/></svg>图传信号已断开</div>
+ <div id="linkHint" hidden></div>
  <div id="notify" hidden></div><div id="alert" hidden></div>
 </main>
+<div id="linkScreen" role="dialog" aria-modal="true" aria-labelledby="linkTitle" aria-describedby="linkNote" hidden>
+ <div>
+  <svg viewBox="0 0 160 44" aria-hidden="true"><path d="M4 40 23 3l19 37-19-9Z" fill="currentColor"/><path d="M62 22h9m18 0h9M72 14l16 16m-16 0 16-16"/><rect x="127" y="3" width="25" height="38" rx="2"/><path d="M128 35h23"/><circle cx="139.5" cy="38" r=".75"/></svg>
+  <h2 id="linkTitle">飞机与手机断开连接</h2>
+  <p id="linkNote" aria-live="polite"></p><span id="linkDetail"></span>
+  <button id="linkRetry">重新连接</button><button id="linkExit">返回首页</button>
+ </div>
+</div>
 <div id="flash"></div>
 <div id="overlay" hidden>
  <section id="settings" class="sheet" hidden>
@@ -598,16 +692,28 @@ body:has(#overlay.inspect) #lostView{display:none}
  <div id="control" hidden>
  <h3>飞行挡位</h3><div id="gearChoice" class="choices"><button data-val="C">C 平稳</button><button data-val="N">N 普通</button><button data-val="S">S 运动</button></div>
  <p id="gearNote"></p>
- <h3>摇杆模式</h3><div id="handChoice" class="choices"><button data-val="3">左杆平移</button><button data-val="2">左杆升降</button></div>
+ <h3>摇杆模式</h3><div id="handChoice" class="choices"><button data-val="2">美国手</button><button data-val="1">日本手</button><button data-val="3">中国手</button></div>
+ <p id="axesHelp"></p>
+ <div class="row">拟真模式<button id="realism" class="toggle" role="switch" aria-label="拟真模式" aria-checked="false"></button></div>
+ <p id="realNote">操控延迟随距返航点的距离增加，从 100 毫秒升至 300 米处的 300 毫秒。超过 30 米高度后，机载画面每隔 8–20 秒轻微左右摆动，最大偏转 1.5°。</p>
+ <div class="row">模拟图传<span id="linkStats">未开启</span></div>
+ <p>无遮挡时图传距离为 300 米。起飞点和飞机之间有 1、2、3 处遮挡时，距离分别缩短至 150、100、80 米。达到 4 处即断联。树木和薄障碍物不计入遮挡。</p>
+ <p>接近上限时预览会卡顿。断联 10 秒后自动返航，恢复信号后可重新操控。连续失联 60 秒将提示飞机丢失。</p>
  <div class="row">飞行时显示摇杆<button id="pads" role="switch" aria-checked="true" aria-label="飞行时显示摇杆" class="toggle on"></button></div>
  <div class="row">速度单位<button id="units" class="tiny">km/h</button></div>
  <button class="wide" id="helpLink">查看操作说明</button>
  </div>
  <div id="camera" hidden><h3>相机视角</h3><div id="viewChoice" class="choices"><button data-val="fpv">机载视角</button><button data-val="chase">跟飞视角</button></div>
- <div class="row">三分线<button id="framing" class="toggle"></button></div>
+ <h3>构图辅助</h3>
+ <div class="row">三分线<button id="framing" class="toggle" role="switch" aria-label="三分线"></button></div>
+ <div class="row">对角线<button id="diagonal" class="toggle" role="switch" aria-label="对角线"></button></div>
+ <div class="row">中心点<button id="crosshair" class="toggle" role="switch" aria-label="中心点"></button></div>
+ <h3>云台</h3>
+ <div class="row">最大俯仰速度<span id="rateVal">60°/s</span></div>
+ <input aria-label="最大俯仰速度" type="range" id="gimbalRate" min="10" max="100" step="5" value="60">
  <div class="row">云台俯仰<span id="angleVal">0°</span></div><input type="range" id="angle" min="-90" max="70" value="0">
  <button class="wide" id="centerGimbal">云台回中</button>
- <p>照片保留完整 4∶3 画面。横拍从上下裁切至 16∶9，竖拍从两侧等量裁切至 9∶16。录制期间锁定比例。保存的画面不含黑边和操控界面。</p></div>
+ <p>照片保留完整 4∶3 画面。横拍从上下裁切至 16∶9，竖拍预览保留 4∶3 画面，两侧暗区不会录入中央的 9∶16 视频。录制期间锁定比例。保存的画面不含黑边和操控界面。</p></div>
  </div></section>
  <section id="drawer" class="sheet" hidden><header><h2>DJI Neo 2</h2><button data-close data-icon="close"></button></header>
  <div class="sectionBody"><p>故乡漫游 · 竹林家院　·　模拟飞行 DEMO</p>
@@ -622,13 +728,16 @@ body:has(#overlay.inspect) #lostView{display:none}
  <p id="stickHelp"></p>
  <div id="keyRows"></div>
  <h3>试飞提示</h3><p>可在地图上选择空地或屋顶。点「起飞」后长按圆形按钮 1.2 秒。确认框关闭 1 秒后飞机起飞，升至 0.5 米即可操控。地面待机时隐藏双摇杆。</p>
- <p>点「降落」或「返航」后长按圆形按钮 1.2 秒确认。返航也可以先按一次 R 键，再长按 R 键。键盘操作起降时，先按一次空格，再按住空格。也可以下拉升降杆，等飞机在平面上方 0.5 米悬停后，继续下拉 1 秒启动降落。提前松杆会保持悬停。</p>
+ <p>左侧飞行按钮在距返航点水平距离不足 20 米时显示「降落」，达到 20 米后显示「返航」。点开后，长按所需动作 1.2 秒确认。返航也可以先按一次 R 键，再长按 R 键。键盘操作起降时，先按一次空格，再按住空格。也可以下拉升降杆，等飞机在平面上方 0.5 米悬停后，继续下拉 1 秒启动降落。提前松杆会保持悬停。</p>
  <p>降落中仍可平移、转向和下拉加速。上推超过 30% 可取消降落。进入最后 0.5 米时，云台用半秒回中，之后可继续调节。选择能容纳机身的平坦地面或屋顶，落地后桨叶再转 1 秒。</p>
  <p>默认使用机载第一人称。起降不会切换视角。按 V 可自行切换跟飞视角。竖拍保留 4∶3 画面的全部高度，从中央裁切 9∶16。</p>
+ <p>在「设置 → 操控」中切换美国手、日本手或中国手，当前浏览器会记住选择。拟真模式会模拟操控延迟、高空轻微摆动和图传中断。遇到弱信号时可升高越过遮挡物或靠近起飞点。</p>
+ <p>在「设置 → 相机」中可以同时开启三分线和对角线。竖拍时两侧暗区用于观察取景框外的环境，保存的视频只包含中间的 9∶16 画面。松开云台拨杆后角度保持不变，双击中央手柄回中。</p>
+ <p>黄色 H 下方的圆点标出返航点，画面外用箭头提示方向。自动返航时，绿色引导带随飞行路线转弯、爬升或下降，顶部显示预计飞抵时间。点击红色取消按钮或拨动摇杆可以接管飞行。</p>
  <p>右上角显示剩余飞行时间。电量耗尽后自动降落，停桨后可在「设置 → 安全」更换模拟电池。点击机身模型可查看随电量变化的四盏绿灯，灯态参考 <a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20260427/DJI_Neo_2_User_Manual_v1.2_zh_cn.pdf#page=69" target="_blank" rel="noopener">Neo 2 用户手册第 69 页</a>。</p>
- <p>想比较避障效果，可在起飞后朝附近的房屋或树木持续推杆。关闭避障后，手动飞行和自动返航都不会主动刹停或绕行，仍可独立使用雷达和提示音。碰撞后会保留半秒画面，信号断开后可复位。</p>
+ <p>想比较避障效果，可在起飞后朝附近的房屋或树木持续推杆。关闭避障后，手动飞行时仍可独立使用雷达和提示音。自动返航始终开启避障，无法通过时会悬停。碰撞后会保留半秒画面，信号断开后可复位。</p>
  <p>地图绿线内为适飞区。接近边界时飞机会减速并停住，自动返航不受此限制。可在「设置 → 安全」导入适飞区 TXT 或恢复默认。配套的《适飞区编辑器》可以重新绘制适飞区并导出 TXT。</p>
- <p>在「设置 → 安全」中可分别开关避障雷达、避障提示音和飞行语音。起降、返航、接近适飞区边界、限高和低电量都有语音提醒。周围八个方向的障碍物越近，提示音越密集。</p>
+ <p>在「设置 → 安全」中可分别开关避障雷达、避障提示音和飞行语音。起降、返航、拍照、录像、接近适飞区边界、限高和低电量（20% / 10% / 3%）都有语音提醒。周围八个方向的障碍物越近，提示音越密集。</p>
  <p>本网页是独立的模拟体验。村庄场景取自故乡漫游（竹林家院），操控与感知有简化。速度上限和带保护罩的续航参考 <a href="https://www.dji.com/uk/neo-2/specs?set_region=GB" target="_blank" rel="noopener">DJI Neo 2 官方规格</a>。平稳挡水平限速设为 3 m/s。</p>
  </div></section>
  <section id="album" class="sheet" hidden><header><h2>本次拍摄</h2><button data-close data-icon="close"></button></header><div class="sectionBody"><p id="albumNote">还没有拍摄内容。点击快门拍照或录像。</p><div id="shots"></div></div></section>
