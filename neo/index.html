@@ -112,8 +112,8 @@ body{background:#181818}
 #storage{gap:.27em;font-weight:650;font-size:1.14em;margin-top:.33em}
 #storage>svg{width:1.06em;height:1.06em}
 #galleryBtn{font-size:.8em;margin-right:.28em}
-#alert,#notify{position:absolute;left:50%;transform:translateX(-50%);background:#0a1a2ac7;text-align:center;padding:.56em 1.18em;border-radius:.5em;max-width:min(88vw,640px);font-weight:500}
-#alert{top:14%;background:#bd4f1ded}#notify{top:27%}
+#flightNotices{position:absolute;left:calc(var(--margin) + 4.2em);top:max(10.4%,calc(var(--top) + 3.3em));display:flex;flex-wrap:wrap;gap:.4em;align-items:flex-start;width:55vw;text-align:left;pointer-events:none;overflow-wrap:anywhere}
+#alert,#notify{background:#0a1a2ac7;padding:.56em 1.18em;border-radius:.5em;max-width:100%;font-weight:500}
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(1.19)}.round:hover,#utils button:hover,#back:hover,#more:hover{background:#0a1626a6;border-radius:50%}#miniBtn:hover{border-color:#fff;box-shadow:0 0 0 1px white}}
 #overlay{display:flex;background:#030d196b;align-items:center;justify-content:flex-end;z-index:5}
 .sheet{background:#14202ded;backdrop-filter:blur(24px);border-left:1px solid #ffffff24;width:min(450px,100vw);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 42px #0b122132}
@@ -143,19 +143,19 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 #drawer{margin-right:auto}
 #dialog{margin:auto;width:min(368px,92%);height:auto;padding:1.8em;border-radius:1.15em;box-shadow:0 13px 48px #0005;text-align:center}
 #actions{display:flex;gap:.7em;margin-top:.85em}#actions button{flex:1}
-#locator{background:#142231}#map{cursor:crosshair}
-#locator header,#inspector header{position:absolute;inset:0 0 auto;padding:var(--top) var(--margin) 3.55em;background:linear-gradient(#101923dd,transparent);pointer-events:none}
-#locator header button,#inspector header button{pointer-events:auto}
-#locator header span,#inspector header span{color:#dbe6ef;font-size:.94em}
-#mapTools{position:absolute;right:var(--margin);top:44%;transform:translateY(-50%);display:flex;flex-direction:column;background:#101e2ee6;border-radius:.6em}
-#mapTools button{width:2.36em;height:2.36em;font-size:1.24em}
-#mapTools svg{width:1.24em}
-#mapScale{position:absolute;left:var(--margin);bottom:calc(var(--bottom) + 1em);font-size:.83em;border-bottom:2px solid #fff;text-shadow:var(--shadow);white-space:nowrap;pointer-events:none}
-#mapBase{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);border-radius:.8em;width:min(90vw,35em);background:#111f2ef2;padding:.8em 1em;box-shadow:0 5px 20px #0a182656}
-#mapBase .row{padding:0;border:0;color:#fff}
-#presets{display:flex;gap:.52em;margin-bottom:.86em}
-#presets button{flex:1;font-size:.87em;padding:.6em .4em;border-radius:.43em}
-#position{font-size:.9em;color:white}
+
+#inspector header{position:absolute;inset:0 0 auto;padding:var(--top) var(--margin) 3.55em;background:linear-gradient(#101923dd,transparent);pointer-events:none}
+#inspector header button{pointer-events:auto}
+#inspector header span{color:#dbe6ef;font-size:.94em}
+
+
+
+
+
+
+
+
+
 #overlay.inspect{background:none}
 #overlay:has(#preflight:not([hidden])){background:#06090c4f}
 #preflight{position:relative;margin:auto;width:min(92vw,84vh,590px);aspect-ratio:718/506;background:rgba(34,36,37,.985);border-radius:min(2.2vw,2vh,15px);text-align:center;container-type:inline-size}
@@ -194,8 +194,9 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  #miniBtn{width:21vmin}#mapCaption{padding:.45em .14em .26em;font-size:.72em}
  #bottom{gap:.86em}#utils{gap:.12em}#storage{margin-top:.08em}
  #meters strong{font-size:1.32em}#meters span{font-size:1.03em}
- #mapBase{padding:.66em .88em}#mapTools{top:42%;right:1.15em}
- #alert{top:17%}#notify{top:31%}
+ 
+ #flightNotices{left:calc(8vw + var(--round) + .85em);width:46vw;top:calc(var(--top) + 3.65em)}
+ #bar.returning~#flightNotices{left:calc(8vw + 8.6em);width:41vw}
 }
 @media (max-aspect-ratio: 6/5){
  :root{--pad:min(36vw,29vh);--margin:3vw}
@@ -206,7 +207,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 }
 @media(max-width:750px){
  #bar{gap:.65em}#bar #device{display:none}#bar .divider{display:none}#drawer{width:min(85vw,410px)}
- #mapScale{top:15vh;bottom:unset}
+ 
 }
 @media(orientation:portrait){
  :root{--round:clamp(43px,9vw,64px);--t:clamp(12px,2.92vw,17px);--margin:max(3.5vw,env(safe-area-inset-left));--pad:40.5vw}
@@ -219,12 +220,13 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  #access{margin-left:auto}
  #utils{gap:.14em}
  #storage{margin-top:.14em;font-size:1.09em}
- #locator header{flex-wrap:wrap;gap:.5em}
- #mapHint{width:100%;padding-left:.55em}
- #mapBase{width:94vw}
- #alert{top:23%;min-width:max-content}#notify{top:31%;max-width:82vw;width:max-content}
+ 
+ 
+ 
+ #flightNotices{left:var(--margin);top:calc(var(--top) + 3.25em);width:calc(100% - 2 * var(--margin))}
+ #flightNotices:has(#alert:not([hidden]),#linkHint:not([hidden])) #notify{position:absolute;top:24vh;max-width:73vw}
  .stick{top:75%}#stickL{left:23%}#stickR{left:77%}
- #mapScale{bottom:auto;top:15vh}
+ 
 }
 @media(max-width:550px){
  #bar #back,#bar #more{width:2.1em}
@@ -239,7 +241,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  #storage{position:absolute;right:0;bottom:0}
  #utils button{width:2.18em}
  #meters{width:auto}
- #mapTools{top:45%}
+ 
  #status{max-width:5.2em;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:380px){
@@ -253,18 +255,21 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 @media(orientation:landscape) and (max-width:720px){#bar{gap:.66em}#device,.divider{display:none}#bottom{gap:.55em}#stickL{left:25%}#stickR{left:75%}}
 @media(max-height:345px){
  #bar{gap:.52em}#bar button{min-height:1.95em}
- #leftOps{top:15%}#mapTools button{height:2em}
+ #leftOps{top:15%}
  #launchText{font-size:.8em}
  #meters strong{font-size:1.15em}#mapCaption svg{display:none}
  #utils button{height:1.9em;width:2.1em}
  #storage{font-size:.94em}
 }
-#alert{top:10.4%}
 @media(orientation:portrait){
  :root{--pad:min(40.5vw,22vh)}
  #tilter{top:46%;height:26vh}
  #miniBtn{width:min(26vw,16vh)}
- #alert{top:32%;font-size:.95em}
+ #alert{font-size:.95em}
+}
+@media(orientation:portrait) and (max-height:630px){
+ #flightNotices{top:calc(var(--top) + 3em)}
+ #flightNotices :is(#alert,#notify,#linkHint){padding:.3em .83em;font-size:.9em}
 }
 @media(max-height:590px) and (orientation:portrait){
  :root{--pad:20vh}
@@ -282,7 +287,7 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
 @media(orientation:landscape) and (max-height:550px){
  :root{--pad:34vh}
  .stick{top:66%}
- #alert{top:11.2%;font-size:.92em;padding:.35em .85em}
+ #alert,#notify{font-size:.92em;padding:.35em .85em}
  #utils button{height:2.1em}
  #storage{height:1.76em}
 }
@@ -299,8 +304,8 @@ input[type=range]{width:100%;accent-color:#30e897;margin:1.85em 0;touch-action:n
  #lens{right:8.8%}
 }
 
-#presets{flex-wrap:wrap}
-#presets button{flex:1 1 28%;font-size:.83em;padding:.55em .25em}
+
+
 #zoneInfo{color:#bcd0dc;font-size:.86em;text-align:right;line-height:1.35}
 .zoneOps{display:flex;gap:.5em;flex-wrap:wrap;justify-content:flex-end}
 #hud.disconnected .wifi{color:#ff715f}
@@ -313,38 +318,6 @@ body:has(#overlay.inspect) #lostView{display:none}
 #hud.disconnected #timer,#hud.disconnected .battery{opacity:.56}
 #hud.disconnected #status{color:#ffd4c9}
 #preflight[data-mode=land] #holdRing{stroke:#00cf91}
-#locator header{background:linear-gradient(180deg,#0c171fdb,#10192361 54%,transparent)}
-#locator #mapTitle{font-weight:650;text-shadow:var(--shadow)}
-#locator #mapHint{color:#f6fcff;text-shadow:var(--shadow)}
-#mapTools,#mapBase{background:#111c26f2;box-shadow:0 4px 24px #04101329;border:1px solid #ffffff30}
-#mapBase{width:min(94vw,41em);padding:1em;border-radius:1.03em;backdrop-filter:blur(15px)}
-#mapBase .primary{background:#38e3a2;color:#0b2822;font-weight:650;min-height:2.65em}
-#mapBase .row{gap:.6em}
-#presets{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em}
-#presets button{line-height:1.6;font-size:.91em;padding:.58em .35em;border:1px solid transparent;background:#ffffff12}
-#presets button.chosen{background:#23d49720;color:#64f5bd;border-color:#3ce1a39c}
-#mapScale{bottom:var(--bottom);left:max(2vw,16px);text-shadow:0 1px 3px #101923}
-#position{line-height:1.55;overflow-wrap:anywhere}
-#mapTools{right:max(2.5vw,env(safe-area-inset-right),14px);transform:translateY(-50%);top:44%}
-#mapTools button{min-width:35px;min-height:35px}
-#mapTools #plus{border-top:1px solid #ffffff20}
-#locator #mapTools button:focus-visible,#presets button:focus-visible{outline:2px solid #78f5d0}
-#locator #mapBase button:hover{filter:brightness(1.12)}
-@media(max-width:530px){
- #presets{display:flex;flex-wrap:wrap}
- #presets button{flex:1 1 28%;font-size:.96em}
- #mapBase{padding:.82em}#mapTools{top:43%}
- #mapBase .primary{padding:.76em 1em}
- #mapScale{top:15vh;bottom:auto}
-}
-@media(orientation:landscape) and (max-height:520px){
- #mapBase{padding:.6em .76em;width:min(80vw,43em);bottom:max(7px,env(safe-area-inset-bottom))}
- #mapBase .primary{min-height:2.35em;padding:.5em 1em}
- #presets{margin-bottom:.5em}#presets button{padding:.4em .22em}
- #mapTools{top:41%;right:1.8vw}#mapTools button{min-height:30px;min-width:30px}
- #mapScale{bottom:5%;top:auto;left:1.8vw;font-size:10px;max-width:7vw}
- #locator header{padding-bottom:1.6em}
-}
 @media(max-width:360px){#takeoffNote{white-space:normal;padding-inline:1em;top:72%}}
 #load{z-index:10}
 #modelAngles{display:flex;gap:.16em;padding:.26em;border-radius:2em;background:#121c29bd;box-shadow:inset 0 0 0 1px #ffffff14}
@@ -404,13 +377,8 @@ body:has(#overlay.inspect) #lostView{display:none}
 #shoot:not(.photo):not(.running) i{width:100%;height:100%;background:#f53032}
 @media(max-width:780px){#bar .senseAxes{display:none}#bar.returning #gear,#bar.returning #avoidLabel,#bar.returning #mode,#bar.returning #device{display:none}}
 @media(max-width:430px){#bar.returning #state{font-size:.92em}#launch.returning+#launchText{font-size:.8em}#tilter{width:2em}}
-@media(orientation:landscape) and (min-width:640px){
- #alert.ceiling{top:12%;left:max(var(--margin),env(safe-area-inset-left));min-width:min(40vw,340px);padding:.95em 1.1em;transform:none;pointer-events:none}
-}
 @media(orientation:landscape){
  #lens{right:max(10.8em,10.5vw)}
- #bar.returning~#notify{top:12.3%}
- #bar.returning~#alert:not([hidden]){top:21%}
 }
 #bar.returning #status,#state.weak #status{max-width:none;white-space:nowrap}
 @media(max-width:440px){#state.weak{padding:0 .2em;font-size:.88em}}
@@ -421,7 +389,7 @@ body:has(#overlay.inspect) #lostView{display:none}
 #hud.noLink #state b,#hud.noLink .battery{color:#ddd;background:#747474}
 #hud.noLink #status,#hud.noLink .wifi{color:#ff6357}
 #hud.noLink #status{max-width:none}
-#linkHint{position:absolute;top:max(calc(var(--top) + 3.25em),9.5%);left:var(--margin);font-size:.96em;padding:.68em 1.07em;background:#131619e8;border-left:.3em solid #ef930c;border-radius:.27em;white-space:nowrap}
+#linkHint{font-size:.96em;padding:.56em 1.07em;background:#131619e8;border-left:.3em solid #ef930c;border-radius:.27em;max-width:100%}
 #hud:has(#alert:not([hidden])) #linkHint{display:none}
 #linkScreen{position:absolute;inset:0;z-index:15;display:grid;place-items:center;text-align:center;transition:background .28s;background:transparent;color:#fff;font-size:clamp(14px,2.5vmin,24px)}
 #linkScreen.show{background:rgba(49,49,49,.94)}
@@ -438,16 +406,117 @@ body:has(#overlay.inspect) #lostView{display:none}
 #linkExit:active{background:#ffffff14}
 @media(orientation:portrait){
  #linkScreen>div{width:min(82vw,460px)}
- #linkHint{top:calc(var(--top) + 3.2em);font-size:.87em;max-width:94vw}
+ #linkHint{font-size:.87em}
 }
 @media(max-height:600px) and (orientation:landscape){
- #linkHint{left:50%;transform:translateX(-50%);top:16%;font-size:.87em}
+ #linkHint{font-size:.87em}
  #linkScreen svg{margin-bottom:.92em;height:2.2em}
  #linkDetail{margin-bottom:1.4em}
  #linkScreen button{height:2.8em}
 }
 @media(max-height:310px){#linkScreen svg{display:none}#linkDetail{margin-bottom:.9em}}
 @media(max-width:520px){#hud.noLink #mode,#bar:has(.weak) #mode{display:none}}
+/* Location picker and airborne tracking share one north-up map. */
+#locator{--panel:clamp(276px,24vw,365px);--inset:max(18px,2.3vmin,env(safe-area-inset-left));--glass:rgba(14,25,32,.94);font-size:clamp(14px,1.95vmin,19px);background:#192f37}
+#map{cursor:crosshair;touch-action:none}
+#map.dragging{cursor:grabbing}
+#locator.airborne #map:not(.dragging){cursor:grab}
+#mapBase,#mapTools,#zones,#north{background:var(--glass);box-shadow:0 8px 28px #0510154a,0 1px 3px #081a222b;border:1px solid #ffffff24;backdrop-filter:blur(15px)}
+#mapBase{position:absolute;left:var(--inset);top:50%;transform:translateY(-50%);width:var(--panel);max-height:calc(100% - 2 * var(--inset));border-radius:1.18em;padding:1.15em;display:flex;flex-direction:column;gap:1em}
+#mapBase header{display:flex;align-items:center;gap:.55em}
+#mapBase header button{margin-left:-.46em;width:2.2em;height:2.2em;border-radius:50%}
+#mapBase header button:hover,#mapTools button:hover{background:#ffffff16}
+#mapTitle{letter-spacing:.03em;font-weight:650;font-size:1.36em}
+#mapHint{color:#b4c4cd;font-size:.91em;line-height:1.6;margin-top:-.67em}
+#presets{display:grid;grid-auto-rows:minmax(3.75em,9.6vh);gap:.46em;overflow-y:auto;scrollbar-width:thin}
+#presets,#presets *{touch-action:pan-y}
+#presets button{display:flex;justify-content:start;padding:.37em;border-radius:.68em;gap:.73em;font-weight:550;background:#ffffff08;border:1px solid #ffffff0d}
+#presets img{object-fit:cover;height:100%;width:32%;border-radius:.4em;pointer-events:none}
+#presets button:hover{background:#ffffff19}
+#presets button.chosen{background:#47edb31c;color:#74f9c2;border-color:#50e5b3ad}
+#presets button b{font:600 .9em/1.55em "Segoe UI",sans-serif;width:1.55em;border-radius:50%;background:#ffffff17;text-align:center;margin-right:-.28em}
+#presets button.chosen b{color:#06251c;background:#6bf6be}
+#presets button.chosen:after{content:'';width:.42em;height:.86em;transform:rotate(45deg) translateY(-.11em);border:solid currentColor;border-width:0 .14em .14em 0;margin:0 .72em 0 auto}
+#mapInfo{border-top:1px solid #ffffff23;padding-top:.89em;display:flex;gap:1em;flex-direction:column}
+#position{font-weight:600;line-height:1.5}
+#coordinates{display:block;color:#b3c2ca;font-size:.89em;line-height:1.6;margin-top:.18em;white-space:pre}
+#mapInfo.invalid #position{color:#ffad94}
+#mapInfo.invalid #coordinates{white-space:normal}
+#mapSignal{display:flex;align-items:center;gap:.4em;margin-top:.32em;color:#74f9c2;font-size:.86em;font-variant-numeric:tabular-nums}
+#mapSignal svg{width:1.24em;height:1.24em}
+#mapSignal.weak{color:#ffca77}
+#mapSignal.poor{color:#ff9987}
+#mapInfo .primary{width:100%;padding:.8em 1em;color:#09261c;background:#56efb0;border-radius:.62em;font-weight:650;min-height:3em}
+#mapInfo .primary svg{width:1.23em;height:1.23em;stroke-width:2}
+#mapInfo .primary:hover{background:#7ffbc7}
+#mapKey,#mapTools{position:absolute;right:var(--inset);display:flex;align-items:center}
+#mapKey{top:var(--inset);gap:.9em}
+#zones{gap:.64em;padding:.69em 1em;border-radius:2em;font-weight:500}
+#zones svg{width:1.23em;height:1.23em}
+#zones i{height:.65em;width:.65em;background:#56efb0;border-radius:50%}
+#zones[aria-pressed=true] #eyeOff{display:none}
+#zones[aria-pressed=false]{color:#b9bec2}
+#zones[aria-pressed=false] i{background:#92979a}
+#north{width:2.95em;height:2.95em;display:grid;place-items:center;border-radius:50%;font:bold .94em/1 Arial;padding:.31em}
+#north svg{height:1.28em}
+#mapTools{top:50%;transform:translateY(-50%);flex-direction:column;border-radius:.86em;overflow:hidden}
+#mapTools button{height:2.45em;width:2.45em;font-size:1.32em;border-radius:0}
+#mapTools button+button{border-top:1px solid #ffffff1c}
+#mapTools button[aria-pressed=true]{color:#56efb0;background:#47edb311}
+#mapTools svg{width:1.23em}
+#mapScale{position:absolute;bottom:var(--inset);right:var(--inset);white-space:nowrap;font-size:.86em;text-align:center;font-weight:600;line-height:1.7;border-bottom:2px solid #fff;text-shadow:0 1px 4px #061822,0 1px 2px #061822;pointer-events:none}
+#mapScale:before,#mapScale:after{content:"";position:absolute;bottom:0;height:4px;width:2px;background:white}
+#mapScale:before{left:0}#mapScale:after{right:0}
+#locator button:focus-visible{outline:2px solid #74ffc4;outline-offset:-3px}
+@media(orientation:landscape) and (min-width:576px),(orientation:landscape) and (max-height:459px){
+ #locator.airborne #mapBase{top:var(--inset);transform:none}
+}
+@media(orientation:landscape) and (max-height:660px){
+ #locator{--panel:clamp(196px,27vw,250px);--inset:max(9px,env(safe-area-inset-left));font-size:13px}
+ #mapBase{padding:.76em;gap:.55em}
+ #presets{grid-auto-rows:minmax(36px,calc((100vh - 185px) / 5));gap:.25em}
+ #mapHint{margin-top:-.25em}
+ #mapTitle{font-size:1.22em}
+ #mapInfo{gap:.48em;padding-top:.52em}
+ #mapInfo .primary{padding:.44em;min-height:2.65em}
+ #mapTools button{width:2.22em;height:2.22em}
+}
+@media(orientation:landscape) and (max-height:455px){
+ #mapHint{display:none}
+ #coordinates{font-size:.83em}
+ #mapBase{gap:.4em;padding:.6em .77em}
+ #presets{grid-auto-rows:minmax(33px,calc((100vh - 161px) / 5))}
+ #presets button{padding:.15em;gap:.63em}
+ #mapTools{top:54%}
+ #mapTools button{width:2.05em;height:2.05em}
+}
+@media(orientation:portrait),(max-width:575px) and (min-height:460px){
+ #locator{--inset:max(10px,env(safe-area-inset-left));font-size:clamp(13px,3.6vw,17px)}
+ #locator #mapBase{top:auto;bottom:max(var(--inset),env(safe-area-inset-bottom));left:var(--inset);width:calc(100% - 2 * var(--inset));transform:none;gap:.77em;padding:1em}
+ #mapTitle{font-size:1.2em}
+ #mapBase header{gap:.2em}
+ #mapHint{margin-top:-.5em}
+ #presets{display:flex;overflow:auto;gap:.54em;scroll-snap-type:x proximity;scrollbar-width:none;flex-shrink:0}
+ #presets,#presets *{touch-action:pan-x}
+ #presets button{display:grid;grid-template-columns:auto 1fr;gap:.38em .56em;padding:.36em .36em .45em;scroll-snap-align:start;flex:0 0 7.65em;font-size:.96em}
+ #presets img{grid-column:span 2;width:100%;height:min(4.4em,7.7vh)}
+ #presets button.chosen:after{display:none}
+ #mapInfo{padding-top:.73em;gap:.46em;flex-direction:row;justify-content:space-between;align-items:center}
+ #mapInfo .primary{width:auto;flex-shrink:0;min-height:3em;padding:.72em .86em}
+ #mapInfo .primary svg{display:none}
+ #coordinates{font-size:.81em;white-space:normal}
+ #mapTools{top:var(--map-mid,32%)}
+ #mapKey{top:max(var(--inset),env(safe-area-inset-top))}
+ #mapScale{bottom:auto;top:calc(max(var(--inset),env(safe-area-inset-top)) + 1em);left:1.7em}
+ #mapTools button{height:2.32em;width:2.32em}
+}
+@media(max-width:575px) and (max-height:650px) and (min-height:460px){
+ #mapHint,#presets img{display:none}
+ #locator #mapBase{padding:.66em .9em;gap:.47em}
+ #presets button{padding:.64em .36em}
+ #mapTools button{height:1.9em;width:1.9em}
+}
+
 
 #load{position:fixed;z-index:1000;display:grid;place-items:center;place-content:normal;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1a3d41 0%,#122731 45%,#0a1721 100%);color:#f8fffe;opacity:1;transition:opacity .21s ease}
 #load.gx-gone{opacity:0}
@@ -658,8 +727,10 @@ body:has(#overlay.inspect) #lostView{display:none}
  </div>
  </div>
  <div id="lossTip" hidden><svg><use href="#i-noWifi"/></svg>图传信号已断开</div>
- <div id="linkHint" hidden></div>
- <div id="notify" hidden></div><div id="alert" hidden></div>
+ <div id="flightNotices">
+  <div id="alert" hidden></div><div id="linkHint" hidden></div>
+  <div id="notify" hidden></div>
+ </div>
 </main>
 <div id="linkScreen" role="dialog" aria-modal="true" aria-labelledby="linkTitle" aria-describedby="linkNote" hidden>
  <div>
@@ -695,10 +766,10 @@ body:has(#overlay.inspect) #lostView{display:none}
  <h3>摇杆模式</h3><div id="handChoice" class="choices"><button data-val="2">美国手</button><button data-val="1">日本手</button><button data-val="3">中国手</button></div>
  <p id="axesHelp"></p>
  <div class="row">拟真模式<button id="realism" class="toggle" role="switch" aria-label="拟真模式" aria-checked="false"></button></div>
- <p id="realNote">操控延迟随距返航点的距离增加，从 100 毫秒升至 300 米处的 300 毫秒。超过 30 米高度后，机载画面每隔 8–20 秒轻微左右摆动，最大偏转 1.5°。</p>
+ <p id="realNote">操控延迟随距离和信号质量在 100–300 毫秒间变化。超过 30 米高度后，机载画面每隔 8–20 秒轻微左右摆动，最大偏转 1.5°。</p>
  <div class="row">模拟图传<span id="linkStats">未开启</span></div>
- <p>无遮挡时图传距离为 300 米。起飞点和飞机之间有 1、2、3 处遮挡时，距离分别缩短至 150、100、80 米。达到 4 处即断联。树木和薄障碍物不计入遮挡。</p>
- <p>接近上限时预览会卡顿。断联 10 秒后自动返航，恢复信号后可重新操控。连续失联 60 秒将提示飞机丢失。</p>
+ <p>无遮挡时图传距离约 300 米。隔着 1、2、3 栋楼时，参考距离约 150、100、80 米。楼体厚度和机身姿态会影响信号，连续多重遮挡容易断联。树木和薄障碍物不计入遮挡。</p>
+ <p>弱信号时预览可能卡顿。断联 10 秒后自动返航，信号稳定后可重新操控。连续失联 60 秒将提示飞机丢失。</p>
  <div class="row">飞行时显示摇杆<button id="pads" role="switch" aria-checked="true" aria-label="飞行时显示摇杆" class="toggle on"></button></div>
  <div class="row">速度单位<button id="units" class="tiny">km/h</button></div>
  <button class="wide" id="helpLink">查看操作说明</button>
@@ -728,7 +799,7 @@ body:has(#overlay.inspect) #lostView{display:none}
  <p id="stickHelp"></p>
  <div id="keyRows"></div>
  <h3>试飞提示</h3><p>可在地图上选择空地或屋顶。点「起飞」后长按圆形按钮 1.2 秒。确认框关闭 1 秒后飞机起飞，升至 0.5 米即可操控。地面待机时隐藏双摇杆。</p>
- <p>左侧飞行按钮在距返航点水平距离不足 20 米时显示「降落」，达到 20 米后显示「返航」。点开后，长按所需动作 1.2 秒确认。返航也可以先按一次 R 键，再长按 R 键。键盘操作起降时，先按一次空格，再按住空格。也可以下拉升降杆，等飞机在平面上方 0.5 米悬停后，继续下拉 1 秒启动降落。提前松杆会保持悬停。</p>
+ <p>距返航点水平距离不足 20 米时，只能长按降落。达到 20 米后，可在弹窗里选择降落或返航，长按 1.2 秒确认。键盘操作起降时先按一次空格，再按住空格。远处返航可点按再长按 R。下拉升降杆至飞机在平面上方 0.5 米悬停，继续下拉 1 秒也可以降落。</p>
  <p>降落中仍可平移、转向和下拉加速。上推超过 30% 可取消降落。进入最后 0.5 米时，云台用半秒回中，之后可继续调节。选择能容纳机身的平坦地面或屋顶，落地后桨叶再转 1 秒。</p>
  <p>默认使用机载第一人称。起降不会切换视角。按 V 可自行切换跟飞视角。竖拍保留 4∶3 画面的全部高度，从中央裁切 9∶16。</p>
  <p>在「设置 → 操控」中切换美国手、日本手或中国手，当前浏览器会记住选择。拟真模式会模拟操控延迟、高空轻微摆动和图传中断。遇到弱信号时可升高越过遮挡物或靠近起飞点。</p>
@@ -737,14 +808,30 @@ body:has(#overlay.inspect) #lostView{display:none}
  <p>右上角显示剩余飞行时间。电量耗尽后自动降落，停桨后可在「设置 → 安全」更换模拟电池。点击机身模型可查看随电量变化的四盏绿灯，灯态参考 <a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20260427/DJI_Neo_2_User_Manual_v1.2_zh_cn.pdf#page=69" target="_blank" rel="noopener">Neo 2 用户手册第 69 页</a>。</p>
  <p>想比较避障效果，可在起飞后朝附近的房屋或树木持续推杆。关闭避障后，手动飞行时仍可独立使用雷达和提示音。自动返航始终开启避障，无法通过时会悬停。碰撞后会保留半秒画面，信号断开后可复位。</p>
  <p>地图绿线内为适飞区。接近边界时飞机会减速并停住，自动返航不受此限制。可在「设置 → 安全」导入适飞区 TXT 或恢复默认。配套的《适飞区编辑器》可以重新绘制适飞区并导出 TXT。</p>
- <p>在「设置 → 安全」中可分别开关避障雷达、避障提示音和飞行语音。起降、返航、拍照、录像、接近适飞区边界、限高和低电量（20% / 10% / 3%）都有语音提醒。周围八个方向的障碍物越近，提示音越密集。</p>
+ <p>在「设置 → 安全」中可分别开关避障雷达、避障提示音和飞行语音。起降、返航、拍照、录像、切换运动挡、接近适飞区边界、限高和低电量（20% / 10% / 3%）都有语音提醒。周围八个方向的障碍物越近，提示音越密集。</p>
  <p>本网页是独立的模拟体验。村庄场景取自故乡漫游（竹林家院），操控与感知有简化。速度上限和带保护罩的续航参考 <a href="https://www.dji.com/uk/neo-2/specs?set_region=GB" target="_blank" rel="noopener">DJI Neo 2 官方规格</a>。平稳挡水平限速设为 3 m/s。</p>
  </div></section>
  <section id="album" class="sheet" hidden><header><h2>本次拍摄</h2><button data-close data-icon="close"></button></header><div class="sectionBody"><p id="albumNote">还没有拍摄内容。点击快门拍照或录像。</p><div id="shots"></div></div></section>
- <section id="locator" hidden><canvas id="map"></canvas>
- <header><button data-close data-icon="back"></button><h2 id="mapTitle">选择起飞点</h2><span id="mapHint"></span></header>
- <div id="mapTools"><button id="locate" data-icon="locate" title="当前坐标"></button><button id="gotoHome" data-icon="home" title="返航点"></button><button id="plus">+</button><button id="minus">−</button></div>
- <div id="mapScale"></div><div id="mapBase"><div id="presets"></div><div class="row"><span id="position"></span><button id="confirmSite" class="primary">设为起飞点</button><button id="mapOnly" data-close class="primary">返回飞行</button></div></div>
+ <section id="locator" hidden><canvas id="map" aria-label="故乡漫游地图，可拖动和缩放"></canvas>
+ <div id="mapBase">
+  <header><button title="返回飞行画面" data-close data-icon="back"></button><h2 id="mapTitle">选择起飞点</h2></header>
+  <span id="mapHint"></span>
+  <div id="presets"></div>
+  <div id="mapInfo">
+   <div><strong id="position"></strong><span id="coordinates"></span>
+    <span id="mapSignal" hidden><svg aria-hidden="true"><use href="#i-wifi"/></svg><span id="mapLink"></span></span>
+   </div>
+   <button id="confirmSite" class="primary">设为起飞点 <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+   <button id="mapOnly" data-close class="primary">返回飞行</button>
+  </div>
+ </div>
+ <div id="mapKey"><button id="zones" aria-pressed="true" title="显示或隐藏适飞区边界"><i></i>适飞区<svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeOff" d="M4 4l16 16"/></svg></button><div id="north">N<svg viewBox="0 0 24 24"><path d="m12 1 8 21-8-5-8 5z" fill="#fff" stroke="none"/><path d="m12 1-8 21 8-5z" fill="#ff6b5d" stroke="none"/></svg></div></div>
+ <div id="mapTools">
+  <button id="fitZone" title="查看全图" aria-label="查看全图"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+  <button id="locate" data-icon="locate" title="定位所选起飞点"></button><button id="gotoHome" data-icon="home" title="定位返航点"></button>
+  <button id="plus" aria-label="放大地图">+</button><button id="minus" aria-label="缩小地图">−</button>
+ </div>
+ <div id="mapScale"></div>
  </section>
  <section id="inspector" hidden>
  <header><button data-close data-icon="back"></button><h2>DJI Neo 2</h2><span>机身模型</span><span id="modelBattery"></span></header>
@@ -763,7 +850,7 @@ body:has(#overlay.inspect) #lostView{display:none}
    <svg class="flyGlyph" aria-hidden="true"><use href="#i-fly"/></svg>
    <b>起飞</b>
   </button>
-  <p id="takeoffNote">长按起飞，飞机将自动上升到 0.5 米高</p>
+  <p id="takeoffNote">长按起飞，起桨 1 秒后自动升至 0.5 米</p>
  </section>
  <section id="dialog" role="dialog" aria-labelledby="dialogName" aria-describedby="dialogDesc" class="sheet" hidden><h2 id="dialogName"></h2><p id="dialogDesc"></p><div id="actions"></div></section>
 </div>
